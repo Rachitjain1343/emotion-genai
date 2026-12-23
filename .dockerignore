@@ -1,0 +1,16 @@
+**
+!frontend/
+frontend/**
+!frontend/package*.json
+!frontend/app.json
+!frontend/app.config.js
+!frontend/tsconfig.json
+!frontend/*.ts
+!frontend/*.tsx
+!backend/
+backend/**
+!backend/requirements.txt
+!backend/*.py
+!backend/schema.sql
+backend/test_*.py
+**/.env*

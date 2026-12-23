@@ -1,3 +1,25 @@
+## Run the web app with Docker Compose
+
+Start Docker Desktop and run this from the project root.
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open [Emotion](http://127.0.0.1:3000) or check [API health](http://127.0.0.1:3000/health).
+The container serves the Expo web build and FastAPI together. Startup initializes
+the Emotion schema on Supabase. No host Python or Node installation is required.
+
+On a fresh checkout, copy `backend/.env.example` to `backend/.env` first.
+Set `DATABASE_URL` to the Supabase session pooler URI with port 5432,
+a URL-encoded password and `sslmode=require`. Compose mounts this file at
+runtime. Keep it private. The OpenAI key is optional.
+
+Use `docker compose logs -f app` for logs and `docker compose down` to stop.
+After editing the env file, run `docker compose restart app`. Rebuild after source changes.
+The optional `local-db` profile preserves the separate PostgreSQL service for
+`backend/local.py`. The web container uses Supabase.
+
 **Downloaded ZIP:** Start with [START-HERE.md](START-HERE.md) for local Windows and Supabase setup. The Cloud preview below is separate.
 
 # Emotion · Private web testing

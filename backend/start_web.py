@@ -1,5 +1,6 @@
 """Local web entry point for the downloadable Supabase build."""
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -9,7 +10,9 @@ import uvicorn
 
 
 def main():
-    load_dotenv(Path(__file__).with_name(".env"), override=True, interpolate=False)
+    container = "--container" in sys.argv
+    env_file = Path("/run/secrets/backend_env") if container else Path(__file__).with_name(".env")
+    load_dotenv(env_file, override=True, interpolate=False)
     url = os.getenv("DATABASE_URL", "")
     if not url or "[" in url or "ENCODED_PASSWORD" in url:
         raise SystemExit("Fill in DATABASE_URL in backend/.env. See START-HERE.md.")
@@ -34,7 +37,8 @@ def main():
         raise SystemExit(f"Database setup failed ({type(exc).__name__}). Check the Session pooler "
                          "URI, password, database access, and vector extension in extensions.") from None
     print("Open http://127.0.0.1:3000 in your browser. Press Ctrl+C to stop.")
-    uvicorn.run("web:app", host="127.0.0.1", port=3000, access_log=False, proxy_headers=False)
+    host = "0.0.0.0" if container else "127.0.0.1"
+    uvicorn.run("web:app", host=host, port=3000, access_log=False, proxy_headers=False)
 
 
 if __name__ == "__main__":
