@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!accounts.py
+!agent.py
+!companion.py
+!main.py
+!planning.py
+!reports.py
+!security.py
+!schema.sql
